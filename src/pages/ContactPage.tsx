@@ -42,17 +42,42 @@ export function ContactPage() {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedNote, setSubmittedNote] = useState<ContactFormValues | null>(null);
   const [copied, setCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
     const validationErrors = validateForm(values);
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       return;
     }
+
     setErrors({});
-    setSubmittedNote({...values});
-    setValues({name: '', email: '', subject: '', message: ''});
+    setSubmissionError('');
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(values),
+      });
+
+      if (!response.ok) {
+        throw new Error('Unable to send your message. Please try again.');
+      }
+
+      setSubmittedNote({...values});
+      setValues({name: '', email: '', subject: '', message: ''});
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error ? error.message : 'Unable to send your message. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleEmailClick = (e: React.MouseEvent) => {
@@ -184,9 +209,8 @@ export function ContactPage() {
                 </div>
                 <p className="font-body text-body-md text-ink-muted text-pretty">
                   Thank you, <strong className="text-ink">{submittedNote.name}</strong>.
-                  Your note regarding &ldquo;{submittedNote.subject}&rdquo; has been prepared for{' '}
-                  <span className="text-ink">{SITE_INFO.email}</span>, and a copy
-                  reference is saved to <span className="text-ink">{submittedNote.email}</span>.
+                  Your message regarding &ldquo;{submittedNote.subject}&rdquo; has been sent to{' '}
+                  <span className="text-ink">{SITE_INFO.email}</span>.
                 </p>
                 <div className="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
                   <button
@@ -196,7 +220,7 @@ export function ContactPage() {
                   >
                     Send Another Note
                   </button>
-                  <a
+                  {/* <a
                     href={`mailto:${SITE_INFO.email}?subject=${encodeURIComponent(
                       submittedNote.subject
                     )}&body=${encodeURIComponent(
@@ -208,7 +232,7 @@ export function ContactPage() {
                     <span className="material-symbols-outlined text-body-md" aria-hidden="true">
                       arrow_outward
                     </span>
-                  </a>
+                  </a> */}
                 </div>
               </div>
             ) : (
@@ -217,6 +241,11 @@ export function ContactPage() {
                 noValidate
                 className="rounded-md border border-border bg-card p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg"
               >
+                {submissionError && (
+                  <p role="alert" className="font-label text-label-sm text-error">
+                    {submissionError}
+                  </p>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                   <div className="flex flex-col gap-gutter-xs">
                     <label
@@ -347,6 +376,7 @@ export function ContactPage() {
                 <div className="pt-gutter-xs">
                   <button
                     type="submit"
+                    disabled={isSubmitting}
                     className="inline-flex items-center justify-center px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     Send Message
