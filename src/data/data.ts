@@ -98,11 +98,11 @@ export const SITE_INFO = {
   email: 'abdulwahab12.pk@gmail.com',
   phone: '0323-2368390',
   location: 'Karachi, Pakistan',
-  website: 'frontendbywahab.netlify.app',
+  website: 'https://frontendbywahab.netlify.app',
   availability: 'Open to freelance web development projects, WordPress & WooCommerce stores, and select consulting.',
   footerNote: '© 2026 Abdul Wahab. Frontend Web Developer Karachi, Pakistan.',
   portraitUrl:
-    '/public/abdul wahab.jpeg',
+    '/abdul wahab.jpeg',
   portraitAlt: 'Portrait of Abdul Wahab, Frontend Web Developer',
   social: {
     linkedinLabel: 'LinkedIn',
@@ -113,11 +113,10 @@ export const SITE_INFO = {
   seo: {
     siteName: 'Abdul Wahab',
     locale: 'en_US',
-    defaultTitle: 'Abdul Wahab Frontend Web Developer',
+    defaultTitle: 'Abdul Wahab | Frontend Developer in Karachi, Pakistan',
     defaultDescription:
-      'Frontend Web Developer specializing in React.js, Next.js, Tailwind CSS, WooCommerce, and Payload CMS. Building fast, accessible, high-converting websites and e-commerce stores.',
-    defaultImage:
-      'https://lh3.googleusercontent.com/aida/ALJJyrACwcN25Yf4RUmRhBsNS874YWAjZ11-5OvySND7nSF_9TlZ-S3_W8zqdgyvYC2QJWREMzhfLQu6dT6NUHojUOi4BO6Lthbm5O0fzuvdn45FND9fGvuZ368_Uw6TA1AGBX1xN5xSC2jBavCPwgKcquUjC0Bp7sM4FZ3rmCAzAE5CNuyrppIyO2qbPF_hXJs5JmOC7g-bLyX-uTQ2JZVZxgYu7VBiSFA9c3e8B-aEnFO1i02fFOFwxHb7vg',
+      'Abdul Wahab is a Karachi-based frontend developer building fast, accessible React, Next.js, WordPress, and WooCommerce websites for businesses worldwide.',
+    defaultImage: 'https://frontendbywahab.netlify.app/hero_section.png',
     keywords: [
       'Abdul Wahab',
       'Frontend Developer',
@@ -144,35 +143,35 @@ export interface RouteSeoMeta {
 /** Route-level SEO metadata edit here to update <title>, meta description, and OpenGraph per page */
 export const ROUTE_SEO: Record<'/' | '/projects' | '/about' | '/blog' | '/contact', RouteSeoMeta> = {
   '/': {
-    title: 'Abdul Wahab Frontend Web Developer',
+    title: 'Abdul Wahab | Frontend Developer in Karachi, Pakistan',
     description:
-      'Frontend Web Developer specializing in React.js, Next.js, Tailwind CSS, WooCommerce, and Payload CMS. Building fast, accessible, high-converting websites and e-commerce stores.',
+      'Abdul Wahab is a Karachi-based frontend developer building fast, accessible React, Next.js, WordPress, and WooCommerce websites for businesses worldwide.',
     type: 'website',
     keywords: ['Abdul Wahab', 'Frontend Developer', 'WordPress Developer', 'WooCommerce', 'React', 'Next.js'],
   },
   '/projects': {
-    title: 'Projects Abdul Wahab',
+    title: 'Web Development Projects | Abdul Wahab',
     description:
-      'Detailed notes on selected web applications covering interface structure, accessibility decisions, and frontend architecture across live client projects.',
+      'Explore Abdul Wahab’s web development case studies, including React applications, WordPress websites, WooCommerce stores, and client projects.',
     type: 'website',
     keywords: ['Frontend Projects', 'Web Development', 'React Architecture', 'UI Engineering'],
   },
   '/about': {
-    title: 'About Abdul Wahab',
+    title: 'About Abdul Wahab | Frontend Developer',
     description:
       'Background, engineering principles, work experience, and education of frontend & WordPress developer Abdul Wahab.',
     type: 'profile',
     keywords: ['About Abdul Wahab', 'Frontend Developer Experience', 'WordPress WooCommerce', 'UI Engineering Principles'],
   },
   '/blog': {
-    title: 'Blog Abdul Wahab',
+    title: 'Frontend Development Blog | Abdul Wahab',
     description:
       'Essays and practical engineering notes on React, Next.js, TypeScript, web accessibility, and maintainable CSS architecture.',
     type: 'website',
     keywords: ['Frontend Blog', 'React Essays', 'Accessibility Articles', 'TypeScript Patterns'],
   },
   '/contact': {
-    title: 'Contact Abdul Wahab',
+    title: 'Contact Abdul Wahab | Frontend Developer',
     description:
       'Get in touch with Abdul Wahab regarding frontend & WordPress web development projects, WooCommerce stores, or consulting.',
     type: 'website',
@@ -183,17 +182,17 @@ export const ROUTE_SEO: Record<'/' | '/projects' | '/about' | '/blog' | '/contac
 /** Optional section-level SEO metadata for hash navigation on the Home page */
 export const SECTION_SEO: Record<string, {title: string; description: string}> = {
   projects: {
-    title: 'Projects Abdul Wahab',
+    title: 'Projects | Abdul Wahab',
     description:
       'Recent websites and e-commerce platforms delivered for clients across Pakistan, the UK, and Australia spanning corporate, engineering, event management, sportswear, and healthcare sectors.',
   },
   about: {
-    title: 'About Abdul Wahab',
+    title: 'About | Abdul Wahab',
     description:
       'Frontend Web Developer based in Karachi, Pakistan, specializing in React.js, Next.js, WooCommerce, and Payload CMS.',
   },
   contact: {
-    title: 'Contact Abdul Wahab',
+    title: 'Contact | Abdul Wahab',
     description:
       'Reach out directly to discuss frontend engineering roles, web projects, or open-source work.',
   },
@@ -276,7 +275,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Aurum Noble Gold & Silver Store',
     shortDescription:
       'Precious-metals e-commerce platform with live rate displays, cart workflows, and an admin dashboard.',
-    imageUrl: '/public/aurum-noble.png',
+    imageUrl: '/aurum-noble.png',
     imageAlt: 'Aurum Noble gold and silver e-commerce store interface',
     tags: ['React.js', 'Next.js', 'Tailwind CSS', 'Firebase'],
     yearRole: 'Live Project · E-commerce',
@@ -295,7 +294,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'HealthCareketing',
     shortDescription:
       'Mobile-first healthcare marketing website with headless CMS collections for services, blogs, and testimonials.',
-    imageUrl: '/public/health-care.png',
+    imageUrl: '/health-care.png',
     imageAlt: 'HealthCareketing healthcare marketing website interface',
     tags: ['Next.js', 'Tailwind CSS', 'Payload CMS'],
     yearRole: 'Live Project · Healthcare',
@@ -314,7 +313,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Optimal Dive',
     shortDescription:
       'Responsive web application built for fast page loads, modular UI architecture, and intuitive navigation.',
-    imageUrl: '/public/optimal-dive.png',
+    imageUrl: '/optimal-dive.png',
     imageAlt: 'Optimal Dive responsive web application interface',
     tags: ['React.js', 'Next.js', 'Tailwind CSS'],
     yearRole: 'Live Project · Web Application',
@@ -334,7 +333,7 @@ export const PROJECTS: ProjectItem[] = [
   title: 'LiaVia',
   shortDescription:
     'AI-powered organizational intelligence platform designed to analyze workplace communication patterns, uncover organizational dynamics, and improve strategic execution.',
-  imageUrl: '/public/liavia.png',
+  imageUrl: '/liavia.png',
   imageAlt: 'LiaVia AI-powered organizational intelligence platform website',
   tags: ['WordPress', 'Elementor Pro', 'AI Platform'],
   yearRole: 'Live Project · AI & Business Platform',
@@ -355,7 +354,7 @@ export const PROJECTS: ProjectItem[] = [
   title: 'Clinic Management System',
   shortDescription:
     'A web-based clinic management system designed to streamline patient consultations and organize day-to-day clinical workflows.',
-  imageUrl: '/public/clinic-managment.png',
+  imageUrl: '/clinic-managment.png',
   imageAlt: 'Clinic Management System consultations interface',
   tags: ['React', 'Web Application', 'Healthcare'],
   yearRole: 'Live Project · Healthcare Management',
@@ -376,7 +375,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Sublixs Sportswear',
     shortDescription:
       'UK custom sportswear storefront with structured product showcases, inquiry workflows, and responsive UI.',
-    imageUrl: '/public/sublixs.png',
+    imageUrl: '/sublixs.png',
     imageAlt: 'Sublixs Sportswear UK custom sportswear storefront interface',
     tags: ['WordPress', 'WooCommerce', 'Elementor Pro'],
     yearRole: 'Live Project · E-commerce',
@@ -397,7 +396,7 @@ export const PROJECTS: ProjectItem[] = [
   title: 'Cyfer Agency',
   shortDescription:
     'A modern digital agency website showcasing creative digital solutions, professional services, and brand-focused online experiences.',
-  imageUrl: '/public/cyfertech.png',
+  imageUrl: '/cyfertech.png',
   imageAlt: 'Cyfer Agency digital agency website interface',
   tags: ['React', 'Web Design', 'Digital Agency', 'UI/UX'],
   yearRole: 'Live Project · Digital Agency',
@@ -417,7 +416,7 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Kinoo Events',
     shortDescription:
       'Australian event management website designed with clean visual hierarchy, service galleries, and lead forms.',
-    imageUrl: '/public/kinno-events.png',
+    imageUrl: '/kinno-events.png',
     imageAlt: 'Kinoo Events Australian event management website interface',
     tags: ['WordPress', 'Elementor Pro'],
     yearRole: 'Live Project · Event Management',
@@ -552,7 +551,7 @@ export const BLOG_POSTS: BlogPost[] = [
       role: 'Frontend Developer',
     },
     seo: {
-      metaTitle: 'Designing Accessible Tables Without Extra Libraries Abdul Wahab',
+      metaTitle: 'Designing Accessible Tables Without Extra Libraries | Abdul Wahab',
       metaDescription:
         'Learn how semantic HTML tables, scope attributes, tabular-nums, and simple keyboard scrolling replace heavy grid dependencies.',
     },
@@ -621,7 +620,7 @@ export const BLOG_POSTS: BlogPost[] = [
       role: 'Frontend Developer',
     },
     seo: {
-      metaTitle: 'Why I Prefer Server Components for Content-Heavy Sites Abdul Wahab',
+      metaTitle: 'Why I Prefer Server Components for Content-Heavy Sites | Abdul Wahab',
       metaDescription:
         'Keeping markdown parsing and syntax highlighting on the server reduces client JavaScript and improves reading performance.',
     },
@@ -683,7 +682,7 @@ export default async function ArticlePage({ slug }: { slug: string }) {
       role: 'Frontend Developer',
     },
     seo: {
-      metaTitle: 'Type-Safe Form Validation with Minimal Runtime Overhead Abdul Wahab',
+      metaTitle: 'Type-Safe Form Validation with Minimal Runtime Overhead | Abdul Wahab',
       metaDescription:
         'Share lightweight TypeScript validation between server actions and client inputs with accessible aria-describedby error messages.',
     },
@@ -742,7 +741,7 @@ export default async function ArticlePage({ slug }: { slug: string }) {
       role: 'Frontend Developer',
     },
     seo: {
-      metaTitle: 'Keeping CSS Maintainable in Long-Lived React Codebases Abdul Wahab',
+      metaTitle: 'Keeping CSS Maintainable in Long-Lived React Codebases | Abdul Wahab',
       metaDescription:
         'How role-based design tokens and consistent spacing scales keep CSS clean across years of React product iteration.',
     },

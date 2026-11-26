@@ -24,6 +24,18 @@ export interface SeoConfig {
 
 export type SeoOverrides = Partial<Omit<SeoConfig, 'path'>>;
 
+const SITE_URL = SITE_INFO.website.replace(/\/+$/, '');
+
+function absoluteUrl(path: string): string {
+  return new URL(path, `${SITE_URL}/`).toString();
+}
+
+export function getCanonicalUrl(path: string): string {
+  const normalizedPath =
+    path === '/' ? '/' : `/${path.replace(/^\/+|\/+$/g, '')}/`;
+  return absoluteUrl(normalizedPath);
+}
+
 function upsertMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -72,7 +84,7 @@ export function buildBlogPostSchema(post: BlogPost, canonicalUrl: string): Recor
     dateModified: post.updatedAt || post.publishedAt,
     articleSection: post.category,
     timeRequired: `PT${post.readTimeMinutes}M`,
-    image: post.seo.ogImage || SITE_INFO.seo.defaultImage,
+    image: absoluteUrl(post.seo.ogImage || SITE_INFO.seo.defaultImage),
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': canonicalUrl,
@@ -80,11 +92,12 @@ export function buildBlogPostSchema(post: BlogPost, canonicalUrl: string): Recor
     author: {
       '@type': 'Person',
       name: post.author.name,
-      url: window.location.origin,
+      url: getCanonicalUrl('/'),
     },
     publisher: {
       '@type': 'Person',
       name: SITE_INFO.name,
+      url: getCanonicalUrl('/'),
     },
   };
 }
@@ -94,9 +107,8 @@ export function resolveRouteSeo(
   sectionHash?: string,
   overrides?: SeoOverrides
 ): SeoConfig {
-  const origin = window.location.origin;
   const normalizedPath = currentPath === '/' ? '/' : currentPath.replace(/\/+$/, '');
-  const canonicalUrl = `${origin}${normalizedPath}`;
+  const canonicalUrl = getCanonicalUrl(normalizedPath);
 
   let base: SeoConfig;
 
@@ -122,6 +134,7 @@ export function resolveRouteSeo(
             position: index + 1,
             name: project.title,
             description: project.shortDescription,
+            url: getCanonicalUrl(`/projects/${project.id}`),
           })),
         },
       },
@@ -144,7 +157,7 @@ export function resolveRouteSeo(
           name: SITE_INFO.name,
           jobTitle: SITE_INFO.role,
           email: `mailto:${SITE_INFO.email}`,
-          image: SITE_INFO.portraitUrl,
+          image: absoluteUrl(SITE_INFO.portraitUrl),
           sameAs: [SITE_INFO.social.githubUrl, SITE_INFO.social.linkedinUrl],
         },
       },
@@ -168,7 +181,7 @@ export function resolveRouteSeo(
           '@type': 'BlogPosting',
           headline: post.title,
           datePublished: post.publishedAt,
-          url: `${origin}/blog/${post.slug}`,
+          url: getCanonicalUrl(`/blog/${post.slug}`),
         })),
       },
     };
@@ -176,7 +189,7 @@ export function resolveRouteSeo(
     const slug = normalizedPath.slice('/projects/'.length);
     const project = PROJECTS.find((p) => p.id === slug) ?? PROJECTS[0];
     base = {
-      title: `${project.title} Project ${SITE_INFO.name}`,
+      title: `${project.title} Case Study | ${SITE_INFO.name}`,
       description: project.shortDescription,
       path: `/projects/${project.id}`,
       type: 'website',
@@ -189,10 +202,16 @@ export function resolveRouteSeo(
         description: project.shortDescription,
         url: canonicalUrl,
         mainEntity: {
-          '@type': 'SoftwareApplication',
+          '@type': 'CreativeWork',
           name: project.title,
-          applicationCategory: 'Web Application',
-          operatingSystem: 'Web',
+          url: canonicalUrl,
+          image: absoluteUrl(project.imageUrl || SITE_INFO.seo.defaultImage),
+          creator: {
+            '@type': 'Person',
+            name: SITE_INFO.name,
+            url: getCanonicalUrl('/'),
+          },
+          ...(project.externalDemoUrl ? {sameAs: project.externalDemoUrl} : {}),
         },
       },
     };
@@ -243,13 +262,25 @@ export function resolveRouteSeo(
       ogImage: meta.ogImage,
       jsonLd: {
         '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: SITE_INFO.name,
-        jobTitle: SITE_INFO.role,
-        url: origin,
-        email: `mailto:${SITE_INFO.email}`,
-        image: SITE_INFO.portraitUrl,
-        sameAs: [SITE_INFO.social.githubUrl, SITE_INFO.social.linkedinUrl],
+        '@graph': [
+          {
+            '@type': 'Person',
+            '@id': `${canonicalUrl}#person`,
+            name: SITE_INFO.name,
+            jobTitle: SITE_INFO.role,
+            url: canonicalUrl,
+            email: `mailto:${SITE_INFO.email}`,
+            image: absoluteUrl(SITE_INFO.portraitUrl),
+            sameAs: [SITE_INFO.social.githubUrl, SITE_INFO.social.linkedinUrl],
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${canonicalUrl}#website`,
+            name: SITE_INFO.seo.siteName,
+            url: canonicalUrl,
+            publisher: {'@id': `${canonicalUrl}#person`},
+          },
+        ],
       },
     };
   }
@@ -271,9 +302,8 @@ export function updateDocumentSeo(
   overrides?: SeoOverrides
 ): SeoConfig {
   const seo = resolveRouteSeo(currentPath, sectionHash, overrides);
-  const origin = window.location.origin;
-  const canonicalUrl = `${origin}${seo.path === '/' ? '/' : seo.path}`;
-  const ogImage = seo.ogImage || SITE_INFO.seo.defaultImage;
+  const canonicalUrl = getCanonicalUrl(seo.path);
+  const ogImage = absoluteUrl(seo.ogImage || SITE_INFO.seo.defaultImage);
   const keywords = (seo.keywords && seo.keywords.length > 0
     ? seo.keywords
     : SITE_INFO.seo.keywords
@@ -294,9 +324,8 @@ export function updateDocumentSeo(
   upsertMeta('property', 'og:title', seo.title);
   upsertMeta('property', 'og:description', seo.description);
   upsertMeta('property', 'og:url', canonicalUrl);
-  if (ogImage) {
-    upsertMeta('property', 'og:image', ogImage);
-  }
+  upsertMeta('property', 'og:image', ogImage);
+  upsertMeta('property', 'og:image:alt', seo.title);
 
   // Article-specific OpenGraph tags
   if (seo.type === 'article' && seo.publishedAt) {
@@ -317,9 +346,7 @@ export function updateDocumentSeo(
   upsertMeta('name', 'twitter:card', 'summary_large_image');
   upsertMeta('name', 'twitter:title', seo.title);
   upsertMeta('name', 'twitter:description', seo.description);
-  if (ogImage) {
-    upsertMeta('name', 'twitter:image', ogImage);
-  }
+  upsertMeta('name', 'twitter:image', ogImage);
 
   // Canonical Link
   upsertCanonical(canonicalUrl);
