@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "./styles/theme.css";
+
+@theme inline {
+  /* Semantic Light/Dark Responsive Color Utilities */
+  --color-canvas: var(--theme-canvas);
+  --color-card: var(--theme-surface-card);
+  --color-muted: var(--theme-surface-muted);
+  --color-subtle: var(--theme-surface-subtle);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-primary: var(--theme-primary);
+  --color-on-primary: var(--theme-on-primary);
+  --color-primary-hover: var(--theme-primary-hover);
+  --color-border: var(--theme-border);
+  --color-border-subtle: var(--theme-border-subtle);
+  --color-outline: var(--theme-outline);
+  --color-error: var(--theme-error);
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Scalable Gutters */
+  --spacing-gutter-xs: var(--theme-gutter-xs);
+  --spacing-gutter-sm: var(--theme-gutter-sm);
+  --spacing-gutter-md: var(--theme-gutter-md);
+  --spacing-gutter-lg: var(--theme-gutter-lg);
+  --spacing-gutter-xl: var(--theme-gutter-xl);
+
+  /* Fonts Wired to src/styles/theme.css */
+  --font-display: var(--theme-font-heading);
+  --font-headline: var(--theme-font-heading);
+  --font-title: var(--theme-font-body);
+  --font-body: var(--theme-font-body);
+  --font-label: var(--theme-font-body);
+  --font-mono: var(--theme-font-mono);
+
+  /* Fluid Responsive Typography Scale */
+  --text-display-lg: var(--theme-text-display-lg);
+  --text-display-lg--line-height: var(--theme-leading-display-lg);
+  --text-display-lg--letter-spacing: -0.015em;
+  --text-display-lg--font-weight: 400;
+
+  --text-headline-lg: var(--theme-text-headline-lg);
+  --text-headline-lg--line-height: var(--theme-leading-headline-lg);
+  --text-headline-lg--letter-spacing: -0.01em;
+  --text-headline-lg--font-weight: 400;
+
+  --text-headline-md: var(--theme-text-headline-md);
+  --text-headline-md--line-height: var(--theme-leading-headline-md);
+  --text-headline-md--letter-spacing: -0.008em;
+  --text-headline-md--font-weight: 700;
+
+  --text-title-lg: var(--theme-text-title-lg);
+  --text-title-lg--line-height: var(--theme-leading-title-lg);
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: var(--theme-text-title-md);
+  --text-title-md--line-height: var(--theme-leading-title-md);
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: var(--theme-text-body-lg);
+  --text-body-lg--line-height: var(--theme-leading-body-lg);
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: var(--theme-text-body-md);
+  --text-body-md--line-height: var(--theme-leading-body-md);
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: var(--theme-text-body-sm);
+  --text-body-sm--line-height: var(--theme-leading-body-sm);
+  --text-body-sm--letter-spacing: 0.005em;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: var(--theme-text-label-lg);
+  --text-label-lg--line-height: var(--theme-leading-label-lg);
+  --text-label-lg--letter-spacing: 0.005em;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: var(--theme-text-label-md);
+  --text-label-md--line-height: var(--theme-leading-label-md);
+  --text-label-md--letter-spacing: 0.012em;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: var(--theme-text-label-sm);
+  --text-label-sm--line-height: var(--theme-leading-label-sm);
+  --text-label-sm--letter-spacing: 0.02em;
+  --text-label-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 150ms;
+  --transition-timing-function-state-change: ease-out;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+}
+
+/* Dark mode optical compensation for crisp readability */
+.dark body {
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

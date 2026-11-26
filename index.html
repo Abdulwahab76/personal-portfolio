@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdul Wahab Frontend Developer &amp; UI Engineer</title>
+    <meta
+      name="description"
+      content="Frontend developer building fast, accessible React, Next.js, and TypeScript web applications. Explore projects, essays, and contact details."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abdul Wahab" />
+    <meta property="og:title" content="Abdul Wahab Frontend Developer &amp; UI Engineer" />
+    <meta
+      property="og:description"
+      content="Frontend developer building fast, accessible React, Next.js, and TypeScript web applications. Explore projects, essays, and contact details."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abdul Wahab Frontend Developer &amp; UI Engineer" />
+    <meta
+      name="twitter:description"
+      content="Frontend developer building fast, accessible React, Next.js, and TypeScript web applications."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts preloaded for instant testing in src/styles/theme.css:
+         Headings: Baskervville (default), Fraunces, Playfair Display
+         Body:     Lato (default), Plus Jakarta Sans, DM Sans
+         Mono:     Source Code Pro -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Lato:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme');
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-canvas text-ink font-body antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
