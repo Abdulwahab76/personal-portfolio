@@ -108,7 +108,7 @@ export const SITE_INFO = {
     linkedinLabel: 'LinkedIn',
     linkedinUrl: 'https://linkedin.com/in/aws-abdul-wahab',
     githubLabel: 'GitHub',
-    githubUrl: 'https://github.com/abdulwahab',
+    githubUrl: 'https://github.com/Abdulwahab76',
   },
   seo: {
     siteName: 'Abdul Wahab',

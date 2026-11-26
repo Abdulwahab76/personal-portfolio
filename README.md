@@ -1,6 +1,6 @@
-# Abdul Wahab —  Frontend Web Developer
+# Abdul Wahab — Frontend & WordPress Web Developer
 
-🚀 ** Frontend Web Developer based in Karachi, Pakistan** — Building fast, accessible, high-converting websites and e-commerce stores using React.js, Next.js, Tailwind CSS, WordPress, Elementor Pro, and WooCommerce, backed by Firebase, Supabase, and Payload CMS.
+🚀 **Frontend & WordPress Web Developer based in Karachi, Pakistan** — Building fast, accessible, high-converting websites and e-commerce stores using React.js, Next.js, Tailwind CSS, WordPress, Elementor Pro, and WooCommerce, backed by Firebase, Supabase, and Payload CMS.
 
 💼 **Open to freelance web development projects, WordPress & WooCommerce stores, and select consulting.**
 
@@ -9,7 +9,7 @@
 | Category | Details |
 |----------|---------|
 | **Name** | Abdul Wahab |
-| **Role** |  Frontend Web Developer (React.js \| Next.js \| WooCommerce) |
+| **Role** | Frontend & WordPress Web Developer (React.js \| Next.js \| WooCommerce) |
 | **Location** | Karachi, Pakistan |
 | **Phone** | 0323-2368390 |
 | **Email** | abdulwahab12.pk@gmail.com |

@@ -57,7 +57,7 @@ export function Layout({
             }}
             className="font-headline text-headline-md text-ink transition-colors duration-state-change ease-state-change hover:text-primary whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded-sm"
           >
-            {SITE_INFO.name}
+            <span className="relative inline-block">{SITE_INFO.name}<span className="absolute -bottom-1 left-0 w-full h-0.5 bg-primary opacity-50"></span></span>
           </a>
 
           <nav
