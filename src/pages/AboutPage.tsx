@@ -74,56 +74,71 @@ export function AboutPage({onNavigate}: AboutPageProps) {
         </div>
       </section>
 
-      {/* Experience & Education */}
-      <section className="max-w-[var(--theme-container-max)] mx-auto px-gutter-lg md:px-gutter-xl py-[var(--theme-section-y)] border-b border-border">
-        <h2 className="font-headline text-headline-lg text-ink mb-10">
-          Experience &amp; Education
-        </h2>
+     {/* Experience & Education */}
+<section className="max-w-[var(--theme-container-max)] mx-auto px-gutter-lg md:px-gutter-xl py-[var(--theme-section-y)] border-b border-border">
+  <h2 className="font-headline text-headline-lg text-ink mb-10">
+    Experience &amp; Education
+  </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-lg">
-            <h3 className="font-title text-title-md text-ink border-b border-border pb-gutter-sm">
-              Experience
-            </h3>
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-xl">
+    {/* --- Experience Column --- */}
+    <div className="flex flex-col gap-gutter-lg">
+      <h3 className="font-title text-title-md text-ink border-b border-border pb-gutter-sm">
+        Experience
+      </h3>
 
-            {EXPERIENCES.map((exp) => (
-              <div key={`${exp.role}-${exp.company}`} className="flex flex-col gap-gutter-xs">
-                <div className="flex flex-wrap items-baseline justify-between gap-gutter-sm">
-                  <h4 className="font-title text-title-md text-ink">{exp.role}</h4>
-                  <span className="font-label text-label-sm text-ink-muted tabular-nums">
-                    {exp.period}
-                  </span>
-                </div>
-                <p className="font-label text-label-md text-primary">{exp.company}</p>
-                <p className="font-body text-body-sm text-ink-muted text-pretty">
-                  {exp.summary}
-                </p>
-              </div>
-            ))}
+      {EXPERIENCES.map((exp) => (
+        <div
+          key={`${exp.role}-${exp.tag ?? exp.company}`}
+          className="flex flex-col gap-gutter-xs"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+            <div className="flex flex-wrap items-center gap-2">
+              <h4 className="font-title text-title-md text-ink">{exp.role}</h4>
+              {exp.tag && (
+                <span className="font-label text-label-sm text-primary bg-primary/10 border border-primary/20 px-2 py-0.5 rounded-full leading-none">
+                  {exp.tag}
+                </span>
+              )}
+            </div>
+            <span className="font-label text-label-sm text-ink-muted tabular-nums">
+              {exp.period}
+            </span>
           </div>
-
-          <div className="flex flex-col gap-gutter-lg">
-            <h3 className="font-title text-title-md text-ink border-b border-border pb-gutter-sm">
-              Education
-            </h3>
-
-            {EDUCATION.map((edu) => (
-              <div key={`${edu.degree}-${edu.institution}`} className="flex flex-col gap-gutter-xs">
-                <div className="flex flex-wrap items-baseline justify-between gap-gutter-sm">
-                  <h4 className="font-title text-title-md text-ink">{edu.degree}</h4>
-                  <span className="font-label text-label-sm text-ink-muted tabular-nums">
-                    {edu.period}
-                  </span>
-                </div>
-                <p className="font-label text-label-md text-primary">{edu.institution}</p>
-                <p className="font-body text-body-sm text-ink-muted text-pretty">
-                  {edu.summary}
-                </p>
-              </div>
-            ))}
-          </div>
+          <p className="font-label text-label-md text-primary">{exp.company}</p>
+          <p className="font-body text-body-sm text-ink-muted text-pretty">
+            {exp.summary}
+          </p>
         </div>
-      </section>
+      ))}
+    </div>
+
+    {/* --- Education Column --- */}
+    <div className="flex flex-col gap-gutter-lg">
+      <h3 className="font-title text-title-md text-ink border-b border-border pb-gutter-sm">
+        Education
+      </h3>
+
+      {EDUCATION.map((edu) => (
+        <div
+          key={`${edu.degree}-${edu.institution}`}
+          className="flex flex-col gap-gutter-xs"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+            <h4 className="font-title text-title-md text-ink">{edu.degree}</h4>
+            <span className="font-label text-label-sm text-ink-muted tabular-nums">
+              {edu.period}
+            </span>
+          </div>
+          <p className="font-label text-label-md text-primary">{edu.institution}</p>
+          <p className="font-body text-body-sm text-ink-muted text-pretty">
+            {edu.summary}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
 
       {/* Call to Action */}
       <section className="max-w-[var(--theme-container-max)] mx-auto px-gutter-lg md:px-gutter-xl py-[var(--theme-section-y)]">

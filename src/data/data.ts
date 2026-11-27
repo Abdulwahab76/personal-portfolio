@@ -39,6 +39,8 @@ export interface ExperienceItem {
   period: string;
   company: string;
   summary: string;
+    tag?: string;        // NEW — optional technology / category badge
+
 }
 
 export interface EducationItem {
@@ -485,14 +487,22 @@ export const SKILL_GROUPS: SkillGroup[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    role: 'Web Developer (Frontend & WordPress)',
-    period: 'Completed · Remote / Karachi',
-    company: 'Freelance & Client Projects',
+    role: 'WordPress Developer',
+    period: 'Freelance · Remote / Karachi',
+    company: 'Client Projects — Pakistan, USA',
+    tag: 'WordPress',
     summary:
-      'End-to-end website delivery: designed, developed, and deployed responsive websites and e-commerce platforms for local and international clients (Pakistan, UK, and Australia) across corporate, engineering, event management, sportswear, and healthcare sectors. Built custom WordPress layouts with Elementor Pro, configured WooCommerce product catalogs, variations, and checkout/payment workflows, and performed PHP/CSS customizations to match exact brand guidelines. Engineered interactive web applications using React.js, Next.js, and Tailwind CSS, integrating Firebase, Supabase, and headless CMS solutions (Payload CMS) for dynamic content and admin management. Managed domain/cPanel deployments, cross-browser QA, mobile responsiveness, Core Web Vitals speed tuning, and on-page SEO structure across live production sites.',
+      'Delivered responsive websites and e-commerce platforms across corporate, engineering, event management, sportswear, and healthcare sectors. Built custom layouts with Elementor Pro, configured WooCommerce product catalogs, variations, and checkout/payment workflows, and applied PHP/CSS customizations to match exact brand guidelines. Handled domain/cPanel deployments, cross-browser QA, mobile responsiveness, Core Web Vitals tuning, and on-page SEO across live production sites.',
+  },
+  {
+    role: 'Frontend Developer',
+    period: 'Freelance · Remote / Karachi',
+    company: 'Client Projects — Pakistan, USA',
+    tag: 'Frontend',
+    summary:
+      'Engineered interactive web applications using React.js, Next.js, and Tailwind CSS. Integrated Firebase, Supabase, and headless CMS solutions (Payload CMS) for dynamic content and admin management. Focused on performance, responsive design, and cross-browser compatibility across live client deployments.',
   },
 ];
-
 export const EDUCATION: EducationItem[] = [
   {
     degree: 'Diploma of Associate Engineering (DAE) in Computer Information Technology (CIT)',
