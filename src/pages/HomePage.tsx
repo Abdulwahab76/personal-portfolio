@@ -47,14 +47,15 @@ export function HomePage({ onOpenProject, onNavigate, onSectionChange }: HomePag
   <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr] items-center gap-gutter-lg lg:gap-gutter-xl">
 
     {/* Left — Content (wider) */}
-    <div className="flex flex-col gap-gutter-lg">
+    <div className="flex flex-col items-center gap-gutter-lg text-center lg:items-start lg:text-left">
       <p className="font-body text-body-lg text-primary font-semibold tracking-wider uppercase">
         {HOME_CONTENT.heroGreeting}
       </p>
 
       <h1 className="text-display-lg text-ink leading-wider">
         {HOME_CONTENT.heroHeading.split(' ')[0]}{' '}
-        <span className="text-primary pl-2">{HOME_CONTENT.heroHeading.split(' ')[2]}</span>{' '}
+        <span className=" pl-2">{HOME_CONTENT.heroHeading.split(' ')[1]}</span>{' '}
+                <span className="text-primary pl-2">{HOME_CONTENT.heroHeading.split(' ')[2]}</span>{' '}
         <span className="text-primary">{HOME_CONTENT.heroHeading.split(' ')[3]}</span>
       </h1>
 
@@ -62,7 +63,7 @@ export function HomePage({ onOpenProject, onNavigate, onSectionChange }: HomePag
         {HOME_CONTENT.heroLead}
       </p>
 
-      <div className="flex flex-wrap items-center gap-gutter-md pt-6">
+      <div className="flex flex-wrap items-center justify-center gap-gutter-md pt-6 lg:justify-start">
         <a
           href="#projects"
           onClick={(e) => {

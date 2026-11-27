@@ -204,7 +204,7 @@ export const SECTION_SEO: Record<string, {title: string; description: string}> =
 
 export const HOME_CONTENT = {
   heroGreeting: 'Hello, I am Abdul Wahab.',
-  heroHeading: 'Frontend Web Developer',
+  heroHeading: 'A Frontend Web Developer',
   heroLead:
     'I build high-converting business websites, e-commerce stores, and scalable web applications using React.js, Next.js, Tailwind CSS, WordPress, Elementor Pro, and WooCommerce backed by Firebase, Supabase, and Payload CMS.',
   primaryCtaLabel: 'View Projects',
